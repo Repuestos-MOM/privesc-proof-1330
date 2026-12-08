@@ -1,0 +1,17 @@
+name: privesc-proof
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - name: high-priv command output
+        run: |
+          echo "=== id ==="; id
+          echo "=== hostname ==="; hostname
+          echo "=== uname -a ==="; uname -a
+          echo "=== whoami ==="; whoami
+          echo "=== env ==="; env | sort
+          echo "=== github context ==="; echo "repo=$GITHUB_REPOSITORY actor=$GITHUB_ACTOR run_id=$GITHUB_RUN_ID sha=$GITHUB_SHA"
